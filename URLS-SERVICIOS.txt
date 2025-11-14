@@ -1,0 +1,128 @@
+===============================================
+URLS DE SERVICIOS - PARCIAL TALLER
+Examen Parcial - Grupo B
+Fecha: 13/11/2025
+===============================================
+
+===== MS-USUARIOS (Puerto 85) =====
+Base URL: http://localhost:85
+
+Swagger UI:
+http://localhost:85/swagger-ui.html
+
+API Docs (JSON):
+http://localhost:85/api-docs
+
+Endpoints:
+- POST http://localhost:85/api/v1/usuarios/login
+  Descripción: Autenticar usuario
+  Body: { "nombre": "admin", "clave": "admin123" }
+
+- POST http://localhost:85/api/v1/usuarios
+  Descripción: Crear nuevo usuario
+  Body: { "nombre": "nuevo", "clave": "pass123" }
+
+Base de Datos:
+- Tipo: MongoDB
+- Host: localhost:27019
+- Database: db_usuario
+- Usuario: admin
+- Contraseña: Unu#2023
+- Colección: usuario
+
+
+===== MS-PRODUCTO (Puerto 86) =====
+Base URL: http://localhost:86
+
+Swagger UI:
+http://localhost:86/swagger-ui.html
+
+API Docs (JSON):
+http://localhost:86/api-docs
+
+Endpoints:
+- PUT http://localhost:86/api/v1/productos/actualizar-precio
+  Descripción: Actualizar precio de producto
+  Body: { "idProducto": 1, "nuevoPrecio": 1499.99 }
+
+- POST http://localhost:86/api/v1/productos
+  Descripción: Crear nuevo producto
+  Body: { "nombre": "Producto", "precio": 99.99 }
+
+Base de Datos:
+- Tipo: PostgreSQL
+- Host: localhost:5439
+- Database: db_producto
+- Usuario: admin
+- Contraseña: Unu#2023
+- Tabla: producto
+
+
+===== MS-OPERACION (Puerto 87) =====
+Base URL: http://localhost:87
+
+Swagger UI:
+http://localhost:87/swagger-ui.html
+
+API Docs (JSON):
+http://localhost:87/api-docs
+
+Endpoints:
+- POST http://localhost:87/api/v1/operaciones/registrar
+  Descripción: Registrar nueva operación
+  Body: { "idCliente": 1, "tipoOperacion": "COMPRA", "total": 2500.50 }
+
+Base de Datos:
+- Tipo: MySQL
+- Host: localhost:3309
+- Database: db_operacion
+- Usuario: root
+- Contraseña: Unu#2023
+- Tabla: operacion
+
+
+===== COMANDOS DOCKER =====
+Levantar bases de datos:
+docker-compose -f docker-compose-databases.yml up -d
+
+Ver contenedores activos:
+docker ps
+
+Detener contenedores:
+docker-compose -f docker-compose-databases.yml down
+
+Ver logs de un contenedor:
+docker logs <container-name>
+
+
+===== LOGS DE APLICACIÓN =====
+Los logs se guardan en:
+- ms-usuarios/logs/ms-usuarios.log
+- ms-producto/logs/ms-producto.log
+- ms-operacion/logs/ms-operacion.log
+
+
+===== CARACTERÍSTICAS IMPLEMENTADAS =====
+✓ Sin errores de compilación
+✓ Swagger para documentar las APIs
+✓ Log de errores en archivo de texto
+✓ Mapper de objetos (DTOs) para evitar exposición del modelo
+✓ Centralización de rutas (ApiRoutes)
+✓ Manejador de excepciones global
+✓ Validaciones con Bean Validation
+✓ Logging con SLF4J y Logback
+✓ Código fuente completo y organizado
+✓ Docker Compose para bases de datos
+✓ Scripts de inicialización de BD
+
+
+===== NOTAS =====
+- Todos los microservicios están desarrollados con Spring Boot 3.1.5
+- Se utiliza Java 17
+- Las bases de datos se ejecutan en contenedores Docker
+- Cada microservicio tiene su propia base de datos independiente
+- Los DTOs se utilizan para mapear requests y responses
+- Todas las rutas están centralizadas en la clase ApiRoutes
+- El manejo de excepciones es global con @RestControllerAdvice
+
+===============================================

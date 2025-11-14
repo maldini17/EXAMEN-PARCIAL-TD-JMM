@@ -1,0 +1,48 @@
+version: "3.8"
+
+services:
+  # MongoDB para MS-Usuarios
+  mongodb-usuarios:
+    image: mongo:5.0.2
+    container_name: db-usuarios-mongo
+    restart: always
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=Unu#2023
+      - MONGO_INITDB_DATABASE=db_usuario
+    ports:
+      - "27019:27017"
+    networks:
+      - parcial-network
+
+  # PostgreSQL para MS-Producto
+  postgres-producto:
+    image: postgres:alpine3.14
+    container_name: db-producto-postgres
+    restart: always
+    environment:
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=Unu#2023
+      - POSTGRES_DB=db_producto
+    ports:
+      - "5439:5432"
+    networks:
+      - parcial-network
+
+  # MySQL para MS-Operacion
+  mysql-operacion:
+    image: mysql:8.0.26
+    container_name: db-operacion-mysql
+    restart: always
+    environment:
+      - MYSQL_ROOT_PASSWORD=Unu#2023
+      - MYSQL_DATABASE=db_operacion
+    ports:
+      - "3309:3306"
+    networks:
+      - parcial-network
+
+networks:
+  parcial-network:
+    driver: bridge
+    name: red-parcial-taller
